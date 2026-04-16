@@ -152,6 +152,16 @@ def create_proxy_app(
         device_availability,
     )
 
+    async def catch_all_handler(request: web.Request) -> web.Response:
+        logger.warning(
+            f"UNMATCHED REQUEST: {request.method} {request.path_qs} "
+            f"from {request.remote} "
+            f"headers={dict(request.headers)}"
+        )
+        return web.Response(status=404, text="Not found")
+
+    app.router.add_route("*", "/{path:.*}", catch_all_handler)
+
     logger.info("Proxy (device) API application created")
     return app
 

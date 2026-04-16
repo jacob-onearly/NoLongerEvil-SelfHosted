@@ -64,6 +64,8 @@ async def handle_entry(request: web.Request) -> web.Response:
     else:
         logger.debug(f"Entry request from {serial or request.remote}")
 
+    logger.info(f"Entry response to {serial or request.remote}: transport_url={response_data['transport_url']}, czfe_url={response_data['czfe_url']}")
+
     return web.json_response(response_data)
 
 
